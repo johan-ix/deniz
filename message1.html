@@ -1,0 +1,290 @@
+<!-- =========================
+FILE 3: message1.html  (TURKISH MESSAGE + tap 4)
+========================= -->
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deniz 💙</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --sea1:#071f3c;
+      --sea2:#0b3b78;
+      --sea3:#0aa3c7;
+      --text:#eaf6ff;
+      --muted:rgba(234,246,255,.78);
+      --accent:#7cd6ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow:hidden;
+      font-family:"Fredoka", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 25% 12%, rgba(124,214,255,.18), transparent 60%),
+        radial-gradient(900px 650px at 85% 15%, rgba(10,163,199,.22), transparent 60%),
+        linear-gradient(180deg, var(--sea2), var(--sea1));
+      position:relative;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .waves{
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(120px 60px at 10% 30%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(160px 80px at 30% 35%, rgba(255,255,255,.08), transparent 65%),
+        radial-gradient(140px 70px at 60% 40%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(180px 90px at 85% 45%, rgba(255,255,255,.07), transparent 65%);
+      filter: blur(1px);
+      opacity:.9;
+      animation: drift 9s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes drift{
+      0%,100%{transform:translateX(-8px) translateY(-4px)}
+      50%{transform:translateX(10px) translateY(6px)}
+    }
+
+    .seaDecor{position:absolute; inset:0; pointer-events:none; z-index:1;}
+    .octo{
+      position:absolute; width:130px; height:130px;
+      left:6%; top:14%;
+      opacity:.9;
+      animation: bob 4.6s ease-in-out infinite;
+    }
+    .octo .head{
+      position:absolute; left:18px; top:14px;
+      width:94px; height:74px;
+      background:rgba(124,214,255,.28);
+      border:2px solid rgba(255,255,255,.26);
+      border-radius:54px 54px 42px 42px;
+    }
+    .octo .eye{position:absolute; top:38px; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.85)}
+    .octo .eye.left{left:48px}
+    .octo .eye.right{left:74px}
+    .octo .smile{
+      position:absolute; left:56px; top:54px;
+      width:24px; height:16px;
+      border-bottom:3px solid rgba(255,255,255,.7);
+      border-radius:0 0 18px 18px;
+      opacity:.9;
+    }
+    .octo .tent{
+      position:absolute; bottom:10px; width:24px; height:42px; border-radius:16px;
+      background:rgba(124,214,255,.24);
+      border:2px solid rgba(255,255,255,.22);
+    }
+    .octo .t1{left:22px; transform:rotate(-8deg)}
+    .octo .t2{left:48px; transform:rotate(6deg)}
+    .octo .t3{left:74px; transform:rotate(-4deg)}
+    .octo .t4{left:100px; transform:rotate(10deg)}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    .star{
+      position:absolute;
+      width:76px; height:76px;
+      right:10%; bottom:14%;
+      opacity:.85;
+      animation: spin 10s linear infinite;
+      filter: drop-shadow(0 16px 28px rgba(0,0,0,.25));
+    }
+    .star::before{
+      content:"";
+      position:absolute; inset:0;
+      background: rgba(255,255,255,.18);
+      border:2px solid rgba(255,255,255,.28);
+      clip-path: polygon(50% 0%, 61% 26%, 90% 18%, 72% 44%, 100% 58%, 68% 60%, 78% 88%, 50% 70%, 22% 88%, 32% 60%, 0% 58%, 28% 44%, 10% 18%, 39% 26%);
+      border-radius:18px;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .center{
+      position:relative;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:22px;
+      text-align:center;
+      z-index:2;
+    }
+    .card{
+      width:min(94vw, 720px);
+      padding:22px 18px 18px;
+      border-radius:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 22px 70px rgba(0,0,0,.40);
+      backdrop-filter: blur(10px);
+    }
+
+    .msg{
+      font-size:18px;
+      line-height:1.55;
+      text-align:left;
+      white-space:pre-wrap;
+      color:rgba(234,246,255,.92);
+      text-shadow:0 12px 32px rgba(0,0,0,.35);
+      animation: textFloat 3.2s ease-in-out infinite;
+    }
+    @keyframes textFloat{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+    }
+
+    .prompt{
+      margin:16px 0 0;
+      font-size:18px;
+      color:var(--muted);
+    }
+    .bigNum{
+      display:inline-block;
+      font-size:34px;
+      color:var(--accent);
+      text-shadow:0 10px 30px rgba(0,0,0,.35);
+      animation:pulse 1s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+    .bubble{
+      position:absolute;
+      width:10px; height:10px;
+      border-radius:50%;
+      border:2px solid rgba(234,246,255,.7);
+      box-shadow:0 0 20px rgba(124,214,255,.35);
+      pointer-events:none;
+      transform:translate(-50%,-50%);
+      animation: bubble 900ms ease-out forwards;
+      opacity:.95;
+      z-index:5;
+    }
+    @keyframes bubble{
+      0%{transform:translate(-50%,-50%) scale(.4); opacity:.0}
+      15%{opacity:.95}
+      100%{transform:translate(-50%,-120%) scale(2.3); opacity:0}
+    }
+
+    canvas{position:absolute; inset:0; z-index:4; pointer-events:none;}
+  </style>
+</head>
+<body>
+  <div class="waves"></div>
+
+  <div class="seaDecor">
+    <div class="octo" aria-hidden="true">
+      <div class="head"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="smile"></div>
+      <div class="tent t1"></div>
+      <div class="tent t2"></div>
+      <div class="tent t3"></div>
+      <div class="tent t4"></div>
+    </div>
+    <div class="star" aria-hidden="true"></div>
+  </div>
+
+  <canvas id="fx"></canvas>
+
+  <div class="center">
+    <div class="card">
+      <div class="msg" id="msg">
+Merhaba Deniz, bugünün seni çok üzdüğünü biliyorum ve üzülmen normal; böyle göz ardı edildikten sonra herkes üzülürdü. Lütfen başkasının umursamazlığının, ne kadar nazik, düşünceli ve değerli olduğunu unutturmasına izin verme. Hiçbir şey yanlış yapmadın ve bu an senin değerini veya yılını belirlemiyor. Uzaktan bile olsan, çok önemlisin ve yeni yılın sana sıcaklık, sevgi ve mutluluk getirmesini gerçekten umuyorum 🤍 Lütfen üzülme tamam mı? Seni daha da mutlu etmek için daha iyi bir şey yapabilmeyi umuyordum ama bu kadar, utanç verici bir web sitesi 😭😭😭 Beğenmediysen özür dilerim...
+      </div>
+
+      <div class="prompt" id="prompt">
+        Tap the screen <span class="bigNum" id="tapNum">4</span> more times 💙
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Bubble effect
+    function bubbleAt(x, y){
+      const b = document.createElement("div");
+      b.className = "bubble";
+      b.style.left = x + "px";
+      b.style.top  = y + "px";
+      document.body.appendChild(b);
+      b.addEventListener("animationend", ()=>b.remove());
+    }
+
+    // Fireworks
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    function resize(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const particles=[];
+    function rand(a,b){ return a + Math.random()*(b-a); }
+    function burst(x,y,count=80){
+      for(let i=0;i<count;i++){
+        particles.push({
+          x,y,
+          vx: rand(-3.8, 3.8),
+          vy: rand(-4.8, 2.8),
+          life: rand(50, 85),
+          r: rand(1.2, 2.6),
+          hue: rand(0, 360),
+          g: 0.06
+        });
+      }
+    }
+    (function tick(){
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];
+        p.life--;
+        p.vy += p.g;
+        p.x += p.vx; p.y += p.vy;
+        if(p.life<=0){particles.splice(i,1); continue;}
+        const a=Math.max(0, Math.min(1, p.life/85));
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, ${a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // Tap 4 times -> fireworks -> next page
+    let taps=0;
+    function handleTap(ev){
+      const x = (ev.touches ? ev.touches[0].clientX : ev.clientX);
+      const y = (ev.touches ? ev.touches[0].clientY : ev.clientY);
+      taps++;
+      bubbleAt(x,y);
+
+      const left = Math.max(0, 4 - taps);
+      const tapNum = document.getElementById("tapNum");
+      if(tapNum) tapNum.textContent = String(left);
+
+      if(taps===4){
+        burst(x,y,120);
+        burst(rand(60, window.innerWidth-60), rand(80, window.innerHeight*0.45), 95);
+        burst(rand(60, window.innerWidth-60), rand(80, window.innerHeight*0.45), 95);
+
+        document.getElementById("prompt").textContent = "Yay! 🎆";
+        window.removeEventListener("click", handleTap);
+        window.removeEventListener("touchstart", handleTap);
+
+        setTimeout(()=>{ window.location.href="food.html"; }, 1200);
+      }
+    }
+    window.addEventListener("click", handleTap, {passive:true});
+    window.addEventListener("touchstart", handleTap, {passive:true});
+  </script>
+</body>
+</html>

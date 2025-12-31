@@ -1,0 +1,239 @@
+<!-- =========================
+FILE 5: final.html  (FINAL MESSAGE + auto mega fireworks after 3s)
+========================= -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Always 💙</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --sea1:#061a33;
+      --sea2:#0b3b78;
+      --text:#eaf6ff;
+      --muted:rgba(234,246,255,.80);
+      --accent:#7cd6ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow:hidden;
+      font-family:"Fredoka", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 650px at 20% 12%, rgba(124,214,255,.20), transparent 60%),
+        radial-gradient(900px 700px at 85% 18%, rgba(10,163,199,.22), transparent 60%),
+        linear-gradient(180deg, var(--sea2), var(--sea1));
+      position:relative;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .waves{
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(120px 60px at 10% 30%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(160px 80px at 30% 35%, rgba(255,255,255,.08), transparent 65%),
+        radial-gradient(140px 70px at 60% 40%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(180px 90px at 85% 45%, rgba(255,255,255,.07), transparent 65%);
+      filter: blur(1px);
+      opacity:.9;
+      animation: drift 9s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes drift{
+      0%,100%{transform:translateX(-8px) translateY(-4px)}
+      50%{transform:translateX(10px) translateY(6px)}
+    }
+
+    .seaDecor{position:absolute; inset:0; pointer-events:none; z-index:1;}
+    .star{
+      position:absolute;
+      width:76px; height:76px;
+      right:10%; top:16%;
+      opacity:.85;
+      animation: spin 10s linear infinite;
+      filter: drop-shadow(0 16px 28px rgba(0,0,0,.25));
+    }
+    .star::before{
+      content:"";
+      position:absolute; inset:0;
+      background: rgba(255,255,255,.18);
+      border:2px solid rgba(255,255,255,.28);
+      clip-path: polygon(50% 0%, 61% 26%, 90% 18%, 72% 44%, 100% 58%, 68% 60%, 78% 88%, 50% 70%, 22% 88%, 32% 60%, 0% 58%, 28% 44%, 10% 18%, 39% 26%);
+      border-radius:18px;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .octo{
+      position:absolute;
+      width:140px; height:140px;
+      left:8%; bottom:10%;
+      opacity:.9;
+      animation: bob 4.6s ease-in-out infinite;
+    }
+    .octo .head{
+      position:absolute; left:22px; top:16px;
+      width:96px; height:78px;
+      background:rgba(124,214,255,.30);
+      border:2px solid rgba(255,255,255,.28);
+      border-radius:54px 54px 42px 42px;
+      box-shadow:0 18px 60px rgba(0,0,0,.18);
+    }
+    .octo .eye{position:absolute; top:40px; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.85)}
+    .octo .eye.left{left:52px}
+    .octo .eye.right{left:78px}
+    .octo .smile{
+      position:absolute; left:60px; top:56px;
+      width:26px; height:16px;
+      border-bottom:3px solid rgba(255,255,255,.7);
+      border-radius:0 0 18px 18px;
+      opacity:.9;
+    }
+    .octo .tent{
+      position:absolute; bottom:10px; width:26px; height:44px; border-radius:16px;
+      background:rgba(124,214,255,.26);
+      border:2px solid rgba(255,255,255,.22);
+    }
+    .octo .t1{left:26px; transform:rotate(-8deg)}
+    .octo .t2{left:54px; transform:rotate(6deg)}
+    .octo .t3{left:82px; transform:rotate(-4deg)}
+    .octo .t4{left:110px; transform:rotate(10deg)}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    .center{
+      position:relative;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:22px;
+      text-align:center;
+      z-index:2;
+    }
+    .card{
+      width:min(94vw, 780px);
+      padding:22px 18px 18px;
+      border-radius:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 22px 70px rgba(0,0,0,.40);
+      backdrop-filter: blur(10px);
+    }
+
+    .finalText{
+      font-size:22px;
+      line-height:1.55;
+      white-space:pre-wrap;
+      color:rgba(234,246,255,.95);
+      text-shadow:0 14px 40px rgba(0,0,0,.45);
+      animation: textFloat 3.2s ease-in-out infinite;
+    }
+    @keyframes textFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    .note{
+      margin-top:10px;
+      font-size:15px;
+      color:var(--muted);
+      opacity:.9;
+    }
+
+    canvas{position:absolute; inset:0; z-index:4; pointer-events:none;}
+  </style>
+</head>
+<body>
+  <div class="waves"></div>
+
+  <div class="seaDecor" aria-hidden="true">
+    <div class="star"></div>
+    <div class="octo">
+      <div class="head"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="smile"></div>
+      <div class="tent t1"></div>
+      <div class="tent t2"></div>
+      <div class="tent t3"></div>
+      <div class="tent t4"></div>
+    </div>
+  </div>
+
+  <canvas id="fx"></canvas>
+
+  <div class="center">
+    <div class="card">
+      <div class="finalText">
+I AM HERE FOR YOU ALWAYS KEEP SMILING AND STAY HAPPY i may not be enough but i promise I won't judge you always listen to you and be there.
+
+Happy new year denizzz🌷
+      </div>
+      <div class="note">🎆 Fireworks in 3 seconds…</div>
+    </div>
+  </div>
+
+  <script>
+    // Fireworks
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    function resize(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const particles=[];
+    function rand(a,b){ return a + Math.random()*(b-a); }
+    function burst(x,y,count=120){
+      for(let i=0;i<count;i++){
+        particles.push({
+          x,y,
+          vx: rand(-4.2, 4.2),
+          vy: rand(-5.2, 3.2),
+          life: rand(55, 95),
+          r: rand(1.2, 2.8),
+          hue: rand(0, 360),
+          g: 0.065
+        });
+      }
+    }
+    (function tick(){
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];
+        p.life--;
+        p.vy += p.g;
+        p.x += p.vx; p.y += p.vy;
+        if(p.life<=0){particles.splice(i,1); continue;}
+        const a=Math.max(0, Math.min(1, p.life/95));
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, ${a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // Mega fireworks after 3 seconds
+    setTimeout(()=>{
+      const w = window.innerWidth, h = window.innerHeight;
+      // many bursts across the screen
+      for(let i=0;i<14;i++){
+        burst(rand(60, w-60), rand(70, h*0.55), rand(110, 170));
+      }
+      // second wave
+      setTimeout(()=>{
+        for(let i=0;i<10;i++){
+          burst(rand(60, w-60), rand(70, h*0.55), rand(100, 160));
+        }
+      }, 650);
+    }, 3000);
+  </script>
+</body>
+</html>

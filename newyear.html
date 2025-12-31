@@ -1,0 +1,361 @@
+<!-- =========================
+FILE 2: newyear.html  (HAPPY NEW YEAR + 10s countdown + tap 4)
+========================= -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy New Year Deniz</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --sea1:#0a2a4f;
+      --sea2:#0b3b78;
+      --sea3:#0aa3c7;
+      --foam:rgba(255,255,255,.22);
+      --text:#eaf6ff;
+      --muted:rgba(234,246,255,.78);
+      --accent:#7cd6ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow:hidden;
+      font-family:"Fredoka", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 15%, rgba(124,214,255,.18), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(10,163,199,.22), transparent 60%),
+        linear-gradient(180deg, var(--sea2), var(--sea1));
+      position:relative;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* soft moving wave overlay */
+    .waves{
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(120px 60px at 10% 30%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(160px 80px at 30% 35%, rgba(255,255,255,.08), transparent 65%),
+        radial-gradient(140px 70px at 60% 40%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(180px 90px at 85% 45%, rgba(255,255,255,.07), transparent 65%);
+      filter: blur(1px);
+      opacity:.9;
+      animation: drift 9s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes drift{
+      0%,100%{transform:translateX(-8px) translateY(-4px)}
+      50%{transform:translateX(10px) translateY(6px)}
+    }
+
+    .center{
+      position:relative;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:22px;
+      text-align:center;
+      z-index:2;
+    }
+    .card{
+      width:min(92vw, 520px);
+      padding:22px 18px 18px;
+      border-radius:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 22px 70px rgba(0,0,0,.40);
+      backdrop-filter: blur(10px);
+      position:relative;
+    }
+
+    .title{
+      margin:0;
+      font-size:44px;
+      letter-spacing:.5px;
+      text-shadow:0 14px 40px rgba(0,0,0,.45);
+      transform: translateY(18px) scale(.92);
+      opacity:0;
+      animation: popIn .9s cubic-bezier(.2,.9,.2,1.15) forwards;
+    }
+    @keyframes popIn{
+      to{transform:translateY(0) scale(1); opacity:1;}
+    }
+    /* Always moving */
+    .titleMove{
+      display:inline-block;
+      animation: floaty 2.6s ease-in-out infinite;
+    }
+    @keyframes floaty{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+
+    .status{
+      margin:12px 0 0;
+      font-size:18px;
+      color:var(--muted);
+      min-height:26px;
+    }
+    .bigNum{
+      display:inline-block;
+      margin-top:10px;
+      font-size:40px;
+      color:var(--accent);
+      text-shadow:0 10px 30px rgba(0,0,0,.35);
+      animation: pulse 1s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.06)}
+    }
+
+    /* Cute cartoon shapes (octopus + starfish) */
+    .seaDecor{position:absolute; inset:0; pointer-events:none; z-index:1;}
+    .octo{
+      position:absolute;
+      width:140px; height:140px;
+      left:6%; bottom:10%;
+      opacity:.9;
+      animation: bob 4.6s ease-in-out infinite;
+    }
+    .octo .head{
+      position:absolute; left:22px; top:16px;
+      width:96px; height:78px;
+      background:rgba(124,214,255,.30);
+      border:2px solid rgba(255,255,255,.28);
+      border-radius:54px 54px 42px 42px;
+      box-shadow:0 18px 60px rgba(0,0,0,.18);
+    }
+    .octo .eye{
+      position:absolute; top:40px; width:10px; height:10px; border-radius:50%;
+      background:rgba(255,255,255,.85);
+      box-shadow:0 0 18px rgba(255,255,255,.35);
+    }
+    .octo .eye.left{left:52px}
+    .octo .eye.right{left:78px}
+    .octo .smile{
+      position:absolute; left:60px; top:56px;
+      width:26px; height:16px;
+      border-bottom:3px solid rgba(255,255,255,.7);
+      border-radius:0 0 18px 18px;
+      opacity:.9;
+    }
+    .octo .tent{
+      position:absolute; bottom:10px; width:26px; height:44px; border-radius:16px;
+      background:rgba(124,214,255,.26);
+      border:2px solid rgba(255,255,255,.22);
+      box-shadow:0 10px 30px rgba(0,0,0,.12);
+    }
+    .octo .t1{left:26px; transform:rotate(-8deg)}
+    .octo .t2{left:54px; transform:rotate(6deg)}
+    .octo .t3{left:82px; transform:rotate(-4deg)}
+    .octo .t4{left:110px; transform:rotate(10deg)}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    .star{
+      position:absolute;
+      width:78px; height:78px;
+      right:8%; top:18%;
+      opacity:.85;
+      animation: spin 8s linear infinite;
+      filter: drop-shadow(0 16px 28px rgba(0,0,0,.25));
+    }
+    .star::before{
+      content:"";
+      position:absolute; inset:0;
+      background: rgba(255,255,255,.18);
+      border:2px solid rgba(255,255,255,.28);
+      clip-path: polygon(50% 0%, 61% 26%, 90% 18%, 72% 44%, 100% 58%, 68% 60%, 78% 88%, 50% 70%, 22% 88%, 32% 60%, 0% 58%, 28% 44%, 10% 18%, 39% 26%);
+      border-radius:18px;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Bubble tap effect */
+    .bubble{
+      position:absolute;
+      width:10px; height:10px;
+      border-radius:50%;
+      border:2px solid rgba(234,246,255,.7);
+      box-shadow:0 0 20px rgba(124,214,255,.35);
+      pointer-events:none;
+      transform:translate(-50%,-50%);
+      animation: bubble 900ms ease-out forwards;
+      opacity:.95;
+      z-index:5;
+    }
+    @keyframes bubble{
+      0%{transform:translate(-50%,-50%) scale(.4); opacity:.0}
+      15%{opacity:.95}
+      100%{transform:translate(-50%,-120%) scale(2.3); opacity:0}
+    }
+
+    /* Fireworks canvas */
+    canvas{
+      position:absolute; inset:0;
+      z-index:4;
+      pointer-events:none;
+    }
+
+    .tapHint{
+      margin-top:10px;
+      font-size:16px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="waves"></div>
+
+  <div class="seaDecor">
+    <div class="octo" aria-hidden="true">
+      <div class="head"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="smile"></div>
+      <div class="tent t1"></div>
+      <div class="tent t2"></div>
+      <div class="tent t3"></div>
+      <div class="tent t4"></div>
+    </div>
+    <div class="star" aria-hidden="true"></div>
+  </div>
+
+  <canvas id="fx"></canvas>
+
+  <div class="center">
+    <div class="card">
+      <h1 class="title"><span class="titleMove">HAPPY NEW YEAR DENIZ</span></h1>
+      <div class="status" id="status">
+        Starting in <span class="bigNum" id="count">10</span>
+      </div>
+      <div class="tapHint" id="tapHint"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Bubble effect ======
+    function bubbleAt(x, y){
+      const b = document.createElement("div");
+      b.className = "bubble";
+      b.style.left = x + "px";
+      b.style.top  = y + "px";
+      document.body.appendChild(b);
+      b.addEventListener("animationend", ()=>b.remove());
+    }
+
+    // ====== Fireworks (simple particle burst) ======
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let W, H;
+    function resize(){
+      W = canvas.width = window.innerWidth * devicePixelRatio;
+      H = canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const particles = [];
+    function rand(a,b){ return a + Math.random()*(b-a); }
+
+    function burst(x, y, count=70){
+      for(let i=0;i<count;i++){
+        particles.push({
+          x, y,
+          vx: rand(-3.8, 3.8),
+          vy: rand(-4.8, 2.8),
+          life: rand(50, 85),
+          r: rand(1.2, 2.6),
+          hue: rand(0, 360),
+          g: 0.06
+        });
+      }
+    }
+
+    function tick(){
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      for(let i=particles.length-1;i>=0;i--){
+        const p = particles[i];
+        p.life -= 1;
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        if(p.life <= 0){ particles.splice(i,1); continue; }
+
+        const alpha = Math.max(0, Math.min(1, p.life/85));
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, ${alpha})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // ====== Countdown then tap-4 logic ======
+    const statusEl = document.getElementById("status");
+    const countEl  = document.getElementById("count");
+    const tapHint  = document.getElementById("tapHint");
+
+    let countdown = 10;
+    let stage = "countdown"; // "countdown" -> "taps"
+    let taps = 0;
+
+    const timer = setInterval(()=>{
+      if(stage !== "countdown") return;
+      countdown--;
+      countEl.textContent = String(countdown);
+      if(countdown <= 0){
+        clearInterval(timer);
+        stage = "taps";
+        statusEl.innerHTML = `Tap the screen <span class="bigNum" id="tapNum">4</span> times`;
+        tapHint.textContent = "Each tap makes bubbles… 4th tap = fireworks 🎆";
+      }
+    }, 1000);
+
+    function handleTap(ev){
+      const x = (ev.touches ? ev.touches[0].clientX : ev.clientX);
+      const y = (ev.touches ? ev.touches[0].clientY : ev.clientY);
+
+      if(stage === "countdown"){
+        // allow bubbles even during countdown (cute)
+        bubbleAt(x,y);
+        return;
+      }
+
+      if(stage === "taps"){
+        taps++;
+        bubbleAt(x,y);
+
+        // Update remaining
+        const left = Math.max(0, 4 - taps);
+        const tapNum = document.getElementById("tapNum");
+        if(tapNum) tapNum.textContent = String(left);
+
+        if(taps === 4){
+          // fireworks on 4th tap
+          burst(x, y, 110);
+          burst(rand(60, window.innerWidth-60), rand(80, window.innerHeight*0.45), 90);
+          burst(rand(60, window.innerWidth-60), rand(80, window.innerHeight*0.45), 90);
+
+          tapHint.textContent = "Yay! 🎆";
+          stage = "done";
+
+          setTimeout(()=>{ window.location.href = "message1.html"; }, 1200);
+        }
+      }
+    }
+
+    window.addEventListener("click", handleTap, {passive:true});
+    window.addEventListener("touchstart", handleTap, {passive:true});
+  </script>
+</body>
+</html>

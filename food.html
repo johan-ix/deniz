@@ -1,0 +1,309 @@
+<!-- =========================
+FILE 4: food.html  (SARMA + RED TEA + tap 4)
+========================= -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sarma & Tea</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --sea1:#071f3c;
+      --sea2:#0b3b78;
+      --text:#eaf6ff;
+      --muted:rgba(234,246,255,.78);
+      --accent:#7cd6ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow:hidden;
+      font-family:"Fredoka", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 25% 12%, rgba(124,214,255,.18), transparent 60%),
+        radial-gradient(900px 650px at 85% 15%, rgba(10,163,199,.22), transparent 60%),
+        linear-gradient(180deg, var(--sea2), var(--sea1));
+      position:relative;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .waves{
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(120px 60px at 10% 30%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(160px 80px at 30% 35%, rgba(255,255,255,.08), transparent 65%),
+        radial-gradient(140px 70px at 60% 40%, rgba(255,255,255,.10), transparent 65%),
+        radial-gradient(180px 90px at 85% 45%, rgba(255,255,255,.07), transparent 65%);
+      filter: blur(1px);
+      opacity:.9;
+      animation: drift 9s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes drift{
+      0%,100%{transform:translateX(-8px) translateY(-4px)}
+      50%{transform:translateX(10px) translateY(6px)}
+    }
+
+    .center{
+      position:relative;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:22px;
+      text-align:center;
+      z-index:2;
+    }
+    .card{
+      width:min(94vw, 640px);
+      padding:22px 18px 18px;
+      border-radius:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 22px 70px rgba(0,0,0,.40);
+      backdrop-filter: blur(10px);
+      position:relative;
+    }
+
+    .title{
+      margin:0;
+      font-size:34px;
+      text-shadow:0 14px 40px rgba(0,0,0,.45);
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+    .line{
+      margin:12px 0 0;
+      font-size:18px;
+      color:rgba(234,246,255,.92);
+      line-height:1.5;
+      text-shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+
+    .icons{
+      margin:18px auto 10px;
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    /* Cartoon Sarma */
+    .sarma{
+      width:120px; height:90px;
+      position:relative;
+      border-radius:26px;
+      background: rgba(124,214,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      overflow:hidden;
+      animation:bob 3.8s ease-in-out infinite;
+    }
+    .sarma:before{
+      content:"";
+      position:absolute; inset:18px 14px 18px 14px;
+      border-radius:24px;
+      background: rgba(120, 200, 140, .28);
+      border:2px solid rgba(255,255,255,.18);
+      transform:skewX(-10deg);
+    }
+    .sarma:after{
+      content:"";
+      position:absolute; left:18px; top:18px; right:18px; bottom:18px;
+      background:
+        repeating-linear-gradient(90deg,
+          rgba(255,255,255,.08) 0 10px,
+          rgba(0,0,0,.03) 10px 18px);
+      opacity:.45;
+      border-radius:24px;
+    }
+
+    /* Cartoon red tea */
+    .tea{
+      width:110px; height:100px;
+      position:relative;
+      border-radius:26px;
+      background: rgba(124,214,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      animation:bob 3.8s ease-in-out infinite;
+      animation-delay:.25s;
+    }
+    .tea .glass{
+      position:absolute; left:28px; top:20px;
+      width:54px; height:62px;
+      border-radius:14px 14px 18px 18px;
+      border:2px solid rgba(255,255,255,.30);
+      background: linear-gradient(180deg, rgba(255,110,110,.35), rgba(255,80,80,.18));
+      box-shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+    .tea .steam{
+      position:absolute; left:38px; top:6px;
+      width:34px; height:16px;
+      border-top:3px solid rgba(234,246,255,.35);
+      border-radius: 50%;
+      transform: rotate(-6deg);
+      opacity:.8;
+      animation: steam 1.8s ease-in-out infinite;
+    }
+    @keyframes steam{
+      0%,100%{transform:translateY(0) rotate(-6deg); opacity:.5}
+      50%{transform:translateY(-6px) rotate(6deg); opacity:.9}
+    }
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    .prompt{
+      margin:14px 0 0;
+      font-size:18px;
+      color:var(--muted);
+    }
+    .bigNum{
+      display:inline-block;
+      font-size:34px;
+      color:var(--accent);
+      text-shadow:0 10px 30px rgba(0,0,0,.35);
+      animation:pulse 1s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+    .bubble{
+      position:absolute;
+      width:10px; height:10px;
+      border-radius:50%;
+      border:2px solid rgba(234,246,255,.7);
+      box-shadow:0 0 20px rgba(124,214,255,.35);
+      pointer-events:none;
+      transform:translate(-50%,-50%);
+      animation: bubble 900ms ease-out forwards;
+      opacity:.95;
+      z-index:5;
+    }
+    @keyframes bubble{
+      0%{transform:translate(-50%,-50%) scale(.4); opacity:.0}
+      15%{opacity:.95}
+      100%{transform:translate(-50%,-120%) scale(2.3); opacity:0}
+    }
+
+    canvas{position:absolute; inset:0; z-index:4; pointer-events:none;}
+  </style>
+</head>
+<body>
+  <div class="waves"></div>
+  <canvas id="fx"></canvas>
+
+  <div class="center">
+    <div class="card">
+      <h1 class="title">For you 💙</h1>
+
+      <div class="icons" aria-hidden="true">
+        <div class="sarma" title="Sarma"></div>
+        <div class="tea" title="Red tea">
+          <div class="steam"></div>
+          <div class="glass"></div>
+        </div>
+      </div>
+
+      <div class="line">
+        Here for you your favourite food <b>Sarma</b> and <b>red tea</b> eat it and be happy hehe<br/>
+        and stay strong <b>denizz</b>
+      </div>
+
+      <div class="prompt" id="prompt">
+        Tap the screen <span class="bigNum" id="tapNum">4</span> times 💙
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Bubble
+    function bubbleAt(x, y){
+      const b = document.createElement("div");
+      b.className = "bubble";
+      b.style.left = x + "px";
+      b.style.top  = y + "px";
+      document.body.appendChild(b);
+      b.addEventListener("animationend", ()=>b.remove());
+    }
+
+    // Fireworks
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    function resize(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const particles=[];
+    function rand(a,b){ return a + Math.random()*(b-a); }
+    function burst(x,y,count=90){
+      for(let i=0;i<count;i++){
+        particles.push({
+          x,y,
+          vx: rand(-3.8, 3.8),
+          vy: rand(-4.8, 2.8),
+          life: rand(50, 85),
+          r: rand(1.2, 2.6),
+          hue: rand(0, 360),
+          g: 0.06
+        });
+      }
+    }
+    (function tick(){
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];
+        p.life--;
+        p.vy += p.g;
+        p.x += p.vx; p.y += p.vy;
+        if(p.life<=0){particles.splice(i,1); continue;}
+        const a=Math.max(0, Math.min(1, p.life/85));
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, ${a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // Tap 4 times -> fireworks -> final page
+    let taps=0;
+    function handleTap(ev){
+      const x = (ev.touches ? ev.touches[0].clientX : ev.clientX);
+      const y = (ev.touches ? ev.touches[0].clientY : ev.clientY);
+      taps++;
+      bubbleAt(x,y);
+
+      const left = Math.max(0, 4 - taps);
+      const tapNum = document.getElementById("tapNum");
+      if(tapNum) tapNum.textContent = String(left);
+
+      if(taps===4){
+        burst(x,y,130);
+        burst(rand(60, window.innerWidth-60), rand(80, window.innerHeight*0.45), 110);
+        burst(rand(60, window.innerWidth-60), rand(80, window.innerHeight*0.45), 110);
+
+        document.getElementById("prompt").textContent = "Yay! 🎆";
+        window.removeEventListener("click", handleTap);
+        window.removeEventListener("touchstart", handleTap);
+
+        setTimeout(()=>{ window.location.href="final.html"; }, 1200);
+      }
+    }
+    window.addEventListener("click", handleTap, {passive:true});
+    window.addEventListener("touchstart", handleTap, {passive:true});
+  </script>
+</body>
+</html>
